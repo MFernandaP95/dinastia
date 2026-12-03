@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granja La Dinastía</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #b2d8b2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Forma blanca usando clip-path moderno */
+        .triangle-white {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 85vh;
+            background-color: #ffffff;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 1;
+        }
+
+        /* Contenedor principal alineado */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            margin-top: -5vh;
+        }
+
+        /* TAMAÑO DEL LOGO AJUSTADO */
+        .logo-container {
+            width: 240px;
+            height: 240px;
+            margin-bottom: 5px;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ESTILO DE LA LETRA AJUSTADO */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .links a {
+            font-size: 1.65rem;
+            color: #000000;
+            text-decoration: none;
+            font-weight: normal;
+            transition: opacity 0.2s;
+        }
+
+        .links a:hover {
+            opacity: 0.6;
+        }
+
+        /* --- ESTILOS COMPARTIDOS PARA TARJETAS DE FORMULARIO --- */
+        .form-card {
+            display: none;
+            background-color: #ffffff;
+            width: 380px;
+            max-width: 90vw;
+            padding: 22px 24px 24px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eaeaea;
+            text-align: left;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-top: 10px;
+        }
+
+        .form-card label {
+            display: block;
+            font-size: 0.85rem;
+            color: #222222;
+            margin-bottom: 6px;
+        }
+
+        .form-card input,
+        .form-card textarea {
+            width: 100%;
+            padding: 9px 11px;
+            margin-bottom: 14px;
+            border: 1px solid #d9d9d9;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #333333;
+            font-family: Arial, Helvetica, sans-serif;
+            outline: none;
+        }
+
+        .form-card textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .form-card input::placeholder,
+        .form-card textarea::placeholder {
+            color: #b3b3b3;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #2b2b2b;
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 2px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1a1a1a;
+        }
+
+        .btn-welcome {
+            display: block;
+            width: 62%;
+            margin: 18px auto 0;
+            background-color: #38e024;
+            color: #111111;
+            border: 1px solid #2ab519;
+            padding: 7px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo en V invertida -->
+    <div class="triangle-white"></div>
+
+    <!-- Contenido principal -->
+    <main class="content">
+        <div class="logo-container">
+            <img src="logo.png" alt="Granja La Dinastía">
+        </div>
+
+        <!-- Enlaces iniciales -->
+        <nav class="links" id="initial-links">
+            <a href="#login" id="btn-show-login">Iniciar sesión</a>
+            <a href="#contact" id="btn-show-contact">Contáctenos</a>
+        </nav>
+
+        <!-- Tarjeta de inicio de sesión -->
+        <section class="form-card" id="login-card">
+            <form id="login-form">
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" placeholder="Propietario">
+
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" placeholder="XXXXXXXXXXXXX">
+
+                <button type="submit" class="btn-submit">Iniciar sesión</button>
+                <button type="button" class="btn-welcome">¡Bienvenido!</button>
+            </form>
+        </section>
+
+        <!-- Tarjeta de contáctenos -->
+        <section class="form-card" id="contact-card">
+            <form id="contact-form">
+                <label for="nombres">Nombres y apellidos</label>
+                <input type="text" id="nombres" placeholder="Value">
+
+                <label for="cedula">Cédula</label>
+                <input type="text" id="cedula" placeholder="Value">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Value">
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" placeholder="Value"></textarea>
+
+                <button type="submit" class="btn-submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const btnShowLogin = document.getElementById('btn-show-login');
+        const btnShowContact = document.getElementById('btn-show-contact');
+        const initialLinks = document.getElementById('initial-links');
+        const loginCard = document.getElementById('login-card');
+        const contactCard = document.getElementById('contact-card');
+        const loginForm = document.getElementById('login-form');
+        const contactForm = document.getElementById('contact-form');
+
+        // Mostrar tarjeta de Iniciar sesión
+        btnShowLogin.addEventListener('click', function(event) {
+            event.preventDefault();
+            initialLinks.style.display = 'none';
+            contactCard.style.display = 'none';
+            loginCard.style.display = 'block';
+        });
+
+        // Mostrar tarjeta de Contáctenos
+        btnShowContact.addEventListener('click', function(event) {
+            event.preventDefault();
+            initialLinks.style.display = 'none';
+            loginCard.style.display = 'none';
+            contactCard.style.display = 'block';
+        });
+
+        // Evitar recarga al enviar los formularios
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+        });
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+        });
+    </script>
+
+</body>
+</html>
